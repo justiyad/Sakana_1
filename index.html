@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="home.title">Sakana — Your gateway to home</title>
+  <meta name="description" content="Sakana — Your gateway to home. Search residential and commercial property for sale or rent.">
+  <!-- Set the theme before the page paints to avoid a flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      var l = null;
+      try { l = localStorage.getItem("lang"); } catch (e) {}
+      if (!l) l = (navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+      if (l !== "ar") l = "en";
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    })();
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Sakana سكّن">
+        <img class="logo-img is-full is-light" src="img/logo.png" alt="" width="235" height="40">
+        <img class="logo-img is-full is-dark" src="img/logo-dark.png" alt="" width="235" height="40">
+        <img class="logo-img is-icon is-light" src="img/logo-icon.png" alt="" width="40" height="40">
+        <img class="logo-img is-icon is-dark" src="img/logo-icon-dark.png" alt="" width="40" height="40">
+      </a>
+      <nav class="nav" id="site-nav" data-i18n-aria="nav.main" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="listings.html" data-i18n="nav.listings">Listings</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact us</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn lang-toggle" type="button" lang="ar" aria-label="التبديل إلى العربية">ع</button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + search -->
+    <section class="hero">
+      <h1 class="visually-hidden" data-i18n="home.h1">Sakana — Your gateway to home</h1>
+      <picture class="hero-media">
+        <source type="image/webp" srcset="img/hero-1200.webp 1200w, img/hero-2400.webp 2400w" sizes="100vw">
+        <img src="img/hero-2400.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-2400.jpg 2400w" sizes="100vw"
+             width="2400" height="1340" fetchpriority="high"
+             data-i18n-alt="home.heroAlt" alt="Sakana — Your gateway to home. Modern family homes on a quiet, tree-lined street.">
+      </picture>
+      <div class="container">
+
+        <form class="search-panel" action="listings.html" method="get" role="search">
+          <div class="segmented" role="radiogroup" data-i18n-aria="home.buyOrRent" aria-label="Buy or rent">
+            <input type="radio" name="purpose" id="p-any" value="any" checked><label for="p-any" data-i18n="common.all">All</label>
+            <input type="radio" name="purpose" id="p-sale" value="sale"><label for="p-sale" data-i18n="common.buy">Buy</label>
+            <input type="radio" name="purpose" id="p-rent" value="rent"><label for="p-rent" data-i18n="common.rent">Rent</label>
+          </div>
+          <div class="search-row">
+            <div class="input-icon search-query">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label for="home-q" class="visually-hidden" data-i18n="home.query">City, address or keyword</label>
+              <input class="input" id="home-q" type="search" name="q" data-i18n-ph="home.query" placeholder="City, address or keyword">
+            </div>
+            <label for="home-type" class="visually-hidden" data-i18n="common.propertyType">Property type</label>
+            <select class="select" id="home-type" name="type">
+              <option value="any" data-i18n="home.anyType">Any type</option>
+              <option value="residential" data-i18n="common.residential">Residential</option>
+              <option value="commercial" data-i18n="common.commercial">Commercial</option>
+            </select>
+            <label for="home-max" class="visually-hidden" data-i18n="home.maxPrice">Max price</label>
+            <select class="select" id="home-max" name="maxPrice">
+              <option value="" data-i18n="home.anyPrice">Any price</option>
+              <option value="2500" data-i18n="home.upTo2500">Up to $2,500/mo</option>
+              <option value="5000" data-i18n="home.upTo5000">Up to $5,000/mo</option>
+              <option value="500000" data-i18n="home.upTo500k">Up to $500,000</option>
+              <option value="1000000" data-i18n="home.upTo1m">Up to $1,000,000</option>
+              <option value="2000000" data-i18n="home.upTo2m">Up to $2,000,000</option>
+            </select>
+            <button class="btn btn--primary" type="submit" data-i18n="home.search">Search</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="home.why">Why Sakana</span>
+            <h2 data-i18n="home.whyTitle">Everything you need to move with confidence</h2>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3 data-i18n="home.f1">Verified listings</h3>
+            <p data-i18n="home.f1p">Placeholder: every property is checked by our team before it goes live.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></svg></div>
+            <h3 data-i18n="home.f2">Commercial expertise</h3>
+            <p data-i18n="home.f2p">Placeholder: offices, retail and industrial space with expert guidance.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10M10 21V4M16 21v-7M22 21H2"/></svg></div>
+            <h3 data-i18n="home.f3">Market insights</h3>
+            <p data-i18n="home.f3p">Placeholder: fair pricing backed by up-to-date local market data.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3 data-i18n="home.f4">Dedicated agents</h3>
+            <p data-i18n="home.f4p">Placeholder: one point of contact from first viewing to closing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured listings -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="home.featured">Featured</span>
+            <h2 data-i18n="home.featuredTitle">Featured properties</h2>
+            <p data-i18n="home.featuredSub">Hand-picked homes and spaces worth a closer look.</p>
+          </div>
+          <a class="link-arrow" href="listings.html" data-i18n="home.viewAll">View all listings →</a>
+        </div>
+        <div class="grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- New listings -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="home.justListed">Just listed</span>
+            <h2 data-i18n="home.newTitle">New listings</h2>
+            <p data-i18n="home.newSub">The latest properties added to the market.</p>
+          </div>
+          <a class="link-arrow" href="listings.html?sort=newest" data-i18n="home.seeNew">See what's new →</a>
+        </div>
+        <div class="grid" id="new-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 data-i18n="home.ctaTitle">Thinking of selling or leasing?</h2>
+            <p data-i18n="home.ctaText">Placeholder: get a free valuation from a local agent.</p>
+          </div>
+          <a class="btn" href="contact.html" data-i18n="home.ctaBtn">Talk to an agent</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="Sakana سكّن">
+            <img class="logo-img is-full is-light" src="img/logo.png" alt="" width="235" height="40" loading="lazy">
+            <img class="logo-img is-full is-dark" src="img/logo-dark.png" alt="" width="235" height="40" loading="lazy">
+          </a>
+          <p data-i18n="footer.tagline">Your gateway to home</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.explore">Explore</h4>
+          <ul>
+            <li><a href="listings.html?purpose=sale" data-i18n="common.buy">Buy</a></li>
+            <li><a href="listings.html?purpose=rent" data-i18n="common.rent">Rent</a></li>
+            <li><a href="listings.html?type=commercial" data-i18n="common.commercial">Commercial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.company">Company</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="tel:+10000000000">(000) 000-0000</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="footer.rights">© <span class="year">2026</span> Sakana. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
