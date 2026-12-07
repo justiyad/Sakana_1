@@ -42,3 +42,11 @@ Then visit http://localhost:5510.
 
 - Content is placeholder text and sample listings.
 - The contact form doesn't send anything yet. It needs a form service or backend.
+
+## Publish on GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` publishes the site on every push to `main`. It copies only the HTML pages and the `css/`, `js/` and `img/` folders.
+
+One-time setup: in the repository, go to **Settings > Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**. The site is then live at https://justiyad.github.io/Sakana_1/.
+
+All links in the site are relative, so the pages work under the `/Sakana_1/` subpath.
